@@ -74,12 +74,21 @@ with debugging symbols enabled, you can do this:
     make CMAKE_BUILD_TYPE=Debug
     sudo make install
 
-If "make" fails when compiling LibCamera.cpp, please try this:
+If "make" fails when compiling input_libcamera.cpp and LibCamera.cpp on late Bookworm - early Trixie, please try this:
 
     rm -rf _build
     mkdir _build
     cd _build
-    cmake -DLIBCAMERA_USES_TRANSFORM=ON ..
+    cmake -DLIBCAMERA_USES_SPAN=ON ..
+    cd ..
+    make
+    
+If "make" fails when compiling LibCamera.cpp on Bullseye - early Bookworm, please try this:
+
+    rm -rf _build
+    mkdir _build
+    cd _build
+    cmake -DLIBCAMERA_USES_TRANSFORM=ON -DLIBCAMERA_USES_SPAN=ON ..
     cd ..
     make
     
