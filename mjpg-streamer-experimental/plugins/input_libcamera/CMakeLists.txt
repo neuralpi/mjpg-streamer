@@ -12,7 +12,12 @@ MJPG_STREAMER_PLUGIN_OPTION(input_libcamera "Libcamera input plugin"
 if (PLUGIN_INPUT_LIBCAMERA)
     message("PLUGIN_INPUT_LIBCAMERA")
     enable_language(CXX)
-    set(CMAKE_CXX_STANDARD 17)
+    if (LIBCAMERA_USES_SPAN)
+        add_definitions(-DLIBCAMERA_USES_SPAN)
+        set(CMAKE_CXX_STANDARD 17)
+    else()
+        set(CMAKE_CXX_STANDARD 20)
+    endif()
     include_directories(${LIBCAMERA_INCLUDE_DIRS})
 
     MJPG_STREAMER_PLUGIN_COMPILE(input_libcamera input_libcamera.cpp LibCamera.cpp jpeg_utils.c)

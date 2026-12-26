@@ -303,7 +303,11 @@ int input_init(input_parameter *param, int plugin_no)
     if (settings->fps){
         frame_time = 1000000 / settings->fps;
         // Set frame rate
+#ifdef LIBCAMERA_USES_SPAN
 	    controls_.set(controls::FrameDurationLimits, libcamera::Span<const int64_t, 2>({ frame_time, frame_time }));
+#else
+	    controls_.set(controls::FrameDurationLimits, std::span<const int64_t, 2>({ frame_time, frame_time }));
+#endif
         controls_flag = true;
     }
     if (settings->br) {
